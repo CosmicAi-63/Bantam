@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Build output
+build/
+dist/
+*.dSYM/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+Resources/*.iconset/
+
+# Node (UI build tooling)
+node_modules/
+npm-debug.log*
+.npm/
+
+# Editors
+.vscode/
+.idea/
+*.swp

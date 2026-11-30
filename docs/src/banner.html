@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+body{width:1600px;height:760px;position:relative;background:#0b0a1c}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 55%,#5b3df5aa,#0000 70%),radial-gradient(45% 60% at 8% 0%,#ff4fa355,#0000 70%)}
+.copy{position:absolute;left:96px;top:150px;color:#fff;width:720px}
+.copy img{width:128px;height:128px;border-radius:29px;box-shadow:0 14px 40px #0008}
+.copy h1{font-size:104px;font-weight:760;letter-spacing:-.035em;margin:26px 0 6px;line-height:1}
+.copy p{font-size:31px;line-height:1.35;color:#ffffffc4;max-width:600px}
+.chips{display:flex;gap:8px;margin-top:34px;flex-wrap:wrap}.chips span{padding:8px 16px;border-radius:99px;background:#ffffff18;border:1px solid #ffffff2a;color:#fff;font-size:20px;font-weight:550}
+.file{z-index:1}
+</style>
+<body><div class=glow></div>
+<div class=copy><img src=icon.png><h1>Downsizer</h1><p>Shrink, convert, crop and clean up images from anywhere on your Mac. Select, press <b>⌥ /</b>, done.</p>
+<div class=chips><span>Downsize</span><span>Convert</span><span>Target size</span><span>Metadata</span><span>Editor</span></div></div>
+<div class=file style="left:1255px;top:530px;--s:120px"><div class=ph></div><span class=nm>Sunset.jpg</span></div>
+<iframe id=i width=390 height=280></iframe>
+<script>const k=2.25,cx=1255,cy=530,i=document.getElementById('i');i.style.left=(cx-195*k)+'px';i.style.top=(cy-210*k)+'px';i.style.transform=`scale(${k})`;i.src='ui/index.html?mock&level=downsize&pick=1&preset=m'</script>

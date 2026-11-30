@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>body{width:1400px;height:800px;position:relative}</style>
+<body class="wall" id=b>
+<div class=file id=f style="left:700px;top:560px;--s:130px"><div class=ph></div><span class=nm>Sunset.jpg</span></div>
+<iframe id=i width=390 height=280></iframe>
+<script>
+const q=new URLSearchParams(location.search),k=3,cx=700,cy=560
+document.body.className='wall '+(q.get('bg')||'')
+const i=document.getElementById('i');i.style.left=(cx-195*k)+'px';i.style.top=(cy-210*k)+'px';i.style.transform=`scale(${k})`
+i.src='ui/index.html?mock&'+q.get('ui')
+</script>

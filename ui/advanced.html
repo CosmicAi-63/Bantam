@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--field:#f2f2f7;--acc:#0a84ff;--bad:#ff453a}
+@media(prefers-color-scheme:dark){:root{--bg:#2c2c2e;--ink:#f5f5f7;--sub:#98989f;--line:#3a3a3c;--field:#1c1c1e}}
+*{box-sizing:border-box}body{margin:0;font:13px -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh}
+header{padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+header b{font-size:14px}header div{color:var(--sub);margin-top:2px;font-size:12px}
+.bar{display:flex;gap:8px;margin-top:10px}
+input,select{font:inherit;color:var(--ink);background:var(--field);border:1px solid transparent;border-radius:7px;padding:5px 8px;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+.bar input{flex:1}
+button{font:inherit;color:var(--ink);background:var(--field);border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover{filter:brightness(.95)}button.pri{background:var(--acc);color:#fff}button:disabled{opacity:.5;cursor:default}
+main{flex:1;overflow:auto;padding:4px 18px}
+h4{margin:14px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.row{display:grid;grid-template-columns:150px 1fr 28px;gap:8px;align-items:center;padding:3px 0}
+.row .k{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row input{width:100%}.row input[disabled]{opacity:.7}
+.row.del input{text-decoration:line-through;opacity:.4}.row.del .k{opacity:.4}
+.x{padding:2px 0;width:26px;height:26px;background:none;color:var(--sub);font-size:16px;line-height:1}
+.row.del .x{color:var(--bad)}
+footer{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+footer .msg{flex:1;color:var(--sub);font-size:12px}
+.empty{color:var(--sub);padding:24px 0;text-align:center}
+.cf{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:50}
+.cf>div{background:var(--bg);border-radius:14px;padding:20px 22px;width:320px;box-shadow:0 12px 40px #0006;border:1px solid var(--line)}
+.cf b{font-size:14px}.cf p{margin:6px 0 16px;color:var(--sub);line-height:1.4}.cf .r{display:flex;gap:8px;justify-content:flex-end}
+.cf button.dg{background:#ff453a;color:#fff}
+</style></head><body>
+<header><b id="title">Metadata</b><div id="sub"></div>
+<div class="bar"><input id="q" placeholder="Filter fields…"><select id="add"><option value="">Add field…</option></select><button id="wipe" title="Mark every field for removal">Remove all</button></div></header>
+<main id="list"></main>
+<footer><span class="msg" id="msg"></span><button id="cancel">Cancel</button><button id="copy" title="Save an edited copy next to the original">Save copy</button><button id="rep" class="pri" title="Replace originals (undo kept 24 h)">Replace originals</button></footer>
+<script>
+if(location.search.includes('dark'))document.documentElement.style.cssText='color-scheme:dark;--bg:#2c2c2e;--panel:#2c2c2e;--ink:#f5f5f7;--sub:#98989f;--line:#3a3a3c;--field:#3a3a3c'  // docs screenshots
+const send=m=>window.webkit?.messageHandlers?.adv?.postMessage(m)
+const ADD=[['tiff:Artist','Artist'],['tiff:Copyright','Copyright'],['tiff:ImageDescription','Description'],['tiff:Software','Software'],['tiff:Make','Camera make'],['tiff:Model','Camera model'],['exif:UserComment','Comment'],['exif:DateTimeOriginal','Date taken']]
+let tags=[],count=1,filter=''
+const U=[],R=[] // undo/redo stacks of JSON snapshots
+const snap=()=>JSON.stringify(tags)
+const mark=()=>{U.push(snap());R.length=0;if(U.length>200)U.shift()}
+const endEdit=()=>{if(U.length&&U[U.length-1]===snap())U.pop()}
+function undo(redo){const a=redo?R:U,b=redo?U:R;if(!a.length)return;b.push(snap());tags=JSON.parse(a.pop());render()}
+const isDirty=()=>tags.some(t=>t.del||t.value!==t.orig)
+function confirmClose(){if(document.querySelector('.cf'))return;const d=document.createElement('div');d.className='cf'
+ d.innerHTML='<div><b>Discard your edits?</b><p>You have unsaved changes. If you close now they will be lost.</p><span class="r"><button id="cfk">Keep editing</button><button class="dg" id="cfd">Discard</button></span></div>'
+ document.body.appendChild(d);document.getElementById('cfk').onclick=()=>d.remove();document.getElementById('cfd').onclick=()=>send({type:'cancel'})}
+const requestClose=()=>isDirty()&&!saving?confirmClose():send({type:'cancel'})
+let saving=false
+window.__undo=undo;window.requestClose=requestClose
+const $=id=>document.getElementById(id)
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function render(){
+  const f=filter.toLowerCase(),groups={}
+  tags.forEach((t,i)=>{if(f&&!(t.name+t.value+t.group).toLowerCase().includes(f))return;(groups[t.group]??=[]).push(i)})
+  const order=Object.keys(groups).sort((a,b)=>a==='Location'?-1:b==='Location'?1:a.localeCompare(b))
+  $('list').innerHTML=order.length?order.map(g=>`<h4>${esc(g)}</h4>`+groups[g].map(i=>{const t=tags[i];return `<div class="row ${t.del?'del':''}" data-i="${i}"><span class="k" title="${esc(t.path)}">${esc(t.name)}</span><input value="${esc(t.value)}" ${t.editable&&!t.del?'':'disabled'}><button class="x" title="${t.del?'Keep this field':'Remove this field'}">${t.del?'↺':'×'}</button></div>`}).join('')).join(''):'<div class="empty">No metadata found</div>'
+  const n=tags.filter(t=>t.del||t.value!==t.orig).length
+  $('msg').textContent=n?`${n} change${n>1?'s':''}`:''
+  $('rep').disabled=$('copy').disabled=!n
+}
+$('list').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')mark()})
+$('list').addEventListener('focusout',endEdit)
+$('list').addEventListener('input',e=>{const r=e.target.closest('.row');if(r){tags[r.dataset.i].value=e.target.value;const n=tags.filter(t=>t.del||t.value!==t.orig).length;$('msg').textContent=n?`${n} change${n>1?'s':''}`:'';$('rep').disabled=$('copy').disabled=!n}})
+$('list').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;mark();const t=tags[b.closest('.row').dataset.i];t.del=!t.del;render()})
+$('q').oninput=e=>{filter=e.target.value;render()}
+$('wipe').onclick=()=>{mark();const all=tags.every(t=>t.del);tags.forEach(t=>t.del=!all);render()}
+ADD.forEach(([p,l])=>$('add').add(new Option(l,p)))
+$('add').onchange=e=>{const p=e.target.value;e.target.value='';if(!p)return;mark();let t=tags.find(t=>t.path===p);if(!t){t={path:p,name:p.split(':')[1],group:p.startsWith('exif')?'EXIF':'Camera',value:'',orig:'',editable:true,isNew:true};tags.push(t)}t.del=false;filter='';$('q').value='';render();setTimeout(()=>document.querySelector(`.row[data-i="${tags.indexOf(t)}"] input`)?.focus(),0)}
+const apply=how=>{const edits=tags.filter(t=>t.del||t.value!==t.orig).map(t=>t.del?{path:t.path,delete:true}:{path:t.path,value:t.value});if(!edits.length)return;saving=true;$('rep').disabled=$('copy').disabled=true;$('msg').textContent='Saving…';send({type:'apply',how,edits})}
+$('rep').onclick=()=>apply('replace');$('copy').onclick=()=>apply('copy');$('cancel').onclick=requestClose
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){const c=document.querySelector('.cf');c?c.remove():requestClose()}
+ if(!window.webkit&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey)}})
+window.adv={receive(m){
+  if(m.type==='init'){tags=m.tags.map(t=>({...t,orig:t.value,del:false}));count=m.count;$('title').textContent='Edit metadata';$('sub').textContent=count>1?`Showing ${m.name}. Changes apply to all ${count} images.`:m.name;render()}
+  else if(m.type==='done'){$('msg').textContent=m.failed?`${m.ok} saved, ${m.failed} failed`:`Saved ${m.ok} ${m.ok===1?'image':'images'}`;if(!m.failed)setTimeout(()=>send({type:'cancel'}),900);else{saving=false;$('rep').disabled=$('copy').disabled=false}}
+}}
+send({type:'ready'})
+if(!window.webkit&&location.search.includes('mock'))window.adv.receive({type:'init',count:3,name:'IMG_4821.HEIC',tags:[{path:'exif:GPSLatitude',name:'GPSLatitude',group:'Location',value:'55.6761',editable:true},{path:'exif:GPSLongitude',name:'GPSLongitude',group:'Location',value:'12.5683',editable:true},{path:'tiff:Make',name:'Make',group:'Camera',value:'Apple',editable:true},{path:'tiff:Model',name:'Model',group:'Camera',value:'iPhone 15 Pro',editable:true},{path:'exif:DateTimeOriginal',name:'DateTimeOriginal',group:'EXIF',value:'2026:11:02 18:41:07',editable:true},{path:'exif:ExposureTime',name:'ExposureTime',group:'EXIF',value:'1/120',editable:false}]})
+</script></body></html>

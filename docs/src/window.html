@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+body{display:flex;align-items:center;justify-content:center;position:relative}
+.win{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #ffffff22,0 30px 80px #000a,0 8px 20px #0006;background:#2c2c2e;display:flex;flex-direction:column}
+.bar{height:38px;background:#2c2c2e;display:flex;align-items:center;gap:8px;padding:0 14px;position:relative;border-bottom:1px solid #00000055;flex:none}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar b{position:absolute;left:0;right:0;text-align:center;color:#e5e5ea;font-size:13px;font-weight:600}
+.win iframe{position:static;pointer-events:none;flex:none}
+</style>
+<body class="wall"><div class=win id=w><div class=bar><i></i><i></i><i></i><b id=t></b></div><iframe id=i></iframe></div>
+<script>
+const q=new URLSearchParams(location.search),k=q.get('k'),W=+q.get('w'),H=+q.get('h')
+document.body.style.width=(W+140)+'px';document.body.style.height=(H+38+140)+'px';document.body.className='wall '+(q.get('bg')||'')
+document.getElementById('t').textContent=q.get('title');const i=document.getElementById('i');i.width=W;i.height=H;i.src=q.get('src')
+</script>

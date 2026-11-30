@@ -1,0 +1,45 @@
+:root {
+  --surface: #ffffff;
+  --ink: #1c1c1e;
+  --sub: #6e6e73;
+  --accent: #0a84ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #2c2c2e; --ink: #f5f5f7; --sub: #98989f; }
+}
+* { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden;
+  font: 500 12px/1.2 -apple-system, "SF Pro Text", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.stage { position: relative; }
+
+.blob { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 999px; color: var(--ink); cursor: default; text-align: center; border: 2px solid transparent; }
+.blob:hover { color: var(--accent); }
+.blob.sel { border-color: var(--accent); color: var(--accent); }
+.blob.go { color: var(--accent); }
+.blob .tag { font-size: 9px; font-weight: 700; color: var(--sub); letter-spacing: .04em; }
+.blob .val { font-size: 11px; font-weight: 650; letter-spacing: -.01em; }
+.blob.sel .tag { color: var(--accent); }
+
+.blob.card { border-radius: 26px; padding: 10px 14px; gap: 2px; cursor: default; }
+.blob.card:hover { color: var(--ink); }
+.msg { font-size: 13px; font-weight: 650; line-height: 1.25; }
+.note { font-size: 10.5px; color: var(--sub); font-weight: 500; }
+.btns { display: flex; gap: 8px; margin-top: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(120,120,128,.18); color: var(--ink);
+  font: 650 12px -apple-system, system-ui; border-radius: 999px; padding: 5px 12px; cursor: default; }
+.btn:hover { background: rgba(120,120,128,.3); }
+.btn.go { background: var(--accent); color: #fff; }
+
+/* Tooltip: delayed in, travels between targets, instant out (transitions.dev tooltip-open-close) */
+:root { --tt-in-dur: 150ms; --tt-out-dur: 50ms; --tt-scale: .98; --tt-delay: 80ms; --tt-move-dur: 160ms;
+  --tt-move-ease: cubic-bezier(.22, 1, .36, 1); --tt-bg: #222; --tt-fg: #f0f0f0; --tt-ring: rgba(255,255,255,.16); }
+.tt { position: absolute; left: 0; top: 0; z-index: 10; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  width: 0; overflow: hidden; translate: var(--tt-x, 0px) var(--tt-y, 0px); scale: var(--tt-scale); transform-origin: 50% 100%;
+  padding: 5px 9px; border-radius: 8px; background: var(--tt-bg); color: var(--tt-fg); font: 500 11px/1.2 -apple-system, system-ui, sans-serif;
+  white-space: nowrap; box-shadow: 0 0 0 1px var(--tt-ring), 0 4px 14px rgba(0,0,0,.25); opacity: 0; pointer-events: none;
+  transition: opacity var(--tt-out-dur) ease-out, scale var(--tt-out-dur) ease-out, translate var(--tt-move-dur) var(--tt-move-ease), width var(--tt-move-dur) var(--tt-move-ease); }
+.tt[data-show="true"] { opacity: 1; scale: 1;
+  transition: opacity var(--tt-in-dur) ease-out var(--tt-delay), scale var(--tt-in-dur) ease-out var(--tt-delay), translate var(--tt-move-dur) var(--tt-move-ease), width var(--tt-move-dur) var(--tt-move-ease); }
+.tt.flip { transform-origin: 50% 0%; }
+@media (prefers-reduced-motion: reduce) { .tt { transition: none !important; } }
