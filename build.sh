@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds build/Downsizer.app (UI bundle + Swift binary with libwebp linked statically).
+# Builds build/Bantam.app (UI bundle + Swift binary with libwebp linked statically).
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP=build/Downsizer.app
+APP=build/Bantam.app
 WEBP=/opt/homebrew/opt/webp
 rm -rf build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/ui"
@@ -28,8 +28,8 @@ swiftc -O -swift-version 5 -wmo -vfsoverlay "$VFS/overlay.yaml" -Xcc -ivfsoverla
   -I Sources/CWebP -Xcc -I/opt/homebrew/include \
   Sources/*.swift \
   "$WEBP/lib/libwebp.a" "$WEBP/lib/libsharpyuv.a" \
-  -o "$APP/Contents/MacOS/Downsizer"
-strip -x "$APP/Contents/MacOS/Downsizer"
+  -o "$APP/Contents/MacOS/Bantam"
+strip -x "$APP/Contents/MacOS/Bantam"
 
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"

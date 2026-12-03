@@ -9,7 +9,7 @@ enum Backups {
     static let fm = FileManager.default
     static var root: URL {
         fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Downsizer/Backups", isDirectory: true)
+            .appendingPathComponent("Bantam/Backups", isDirectory: true)
     }
 
     private static func stamp() -> String {

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Downsizer bundles the following software. Their licenses apply to those parts.
+Bantam bundles the following software. Their licenses apply to those parts.
 
 ## libwebp (statically linked, WebP encoding)
 BSD 3-Clause. https://chromium.googlesource.com/webm/libwebp

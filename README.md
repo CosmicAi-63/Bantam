@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Downsizer: shrink, convert, crop and clean up images from anywhere on your Mac" width="100%">
+  <img src="docs/images/banner.png" alt="Bantam: shrink, convert, crop and clean up images from anywhere on your Mac" width="100%">
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
   <a href="LICENSE">MIT license</a>
 </p>
 
-# Downsizer
+# Bantam
 
 A tiny, fast menu-bar app for macOS that shrinks and edits images without opening a big app. Select pictures in Finder, press **⌥ /**, and a small liquid menu opens right around the file.
 
@@ -23,7 +23,7 @@ It is HandBrake for photos, minus the settings maze. Everything runs on your Mac
 |---|---|
 | **Downsize** | Small / Medium / Large (1280 / 1920 / 2560 px). Every option shows its real file size, measured by actually encoding a sample. |
 | **Convert** | JPG, PNG, HEIC and WebP. Handles PNG, JPEG, HEIC and WebP in, any of those out. |
-| **Target size** | "Make it under 500 KB". Downsizer finds the best quality that fits (100 KB to 2 MB). |
+| **Target size** | "Make it under 500 KB". Bantam finds the best quality that fits (100 KB to 2 MB). |
 | **Metadata** | Keep it, strip location only, strip everything, or open **Advanced** to view and edit every tag. |
 | **Editor** | Crop (Free, 1:1, 4:3, 3:2, 16:9, 9:16, 4:5), rotate, flip, straighten, adjust, and annotate with boxes, arrows, text and pixelate. |
 | **Undo** | Originals are backed up for 24 hours. ⌘Z in the editors, or "Undo last downsize" in Settings. |
@@ -33,11 +33,11 @@ Under 25 MB of memory while idle. It is native Swift with no Electron, and the w
 
 ## Install
 
-1. Download **Downsizer-1.0.0.dmg** from the [latest release](../../releases/latest).
-2. Open it and drag **Downsizer** into **Applications**.
-3. Open Downsizer. A small icon appears in the menu bar.
+1. Download **Bantam-1.0.0.dmg** from the [latest release](../../releases/latest).
+2. Open it and drag **Bantam** into **Applications**.
+3. Open Bantam. A small icon appears in the menu bar.
 4. The first time, macOS may say it cannot verify the developer. **Right-click the app → Open → Open**, or go to *System Settings → Privacy & Security → Open Anyway*.
-5. When asked, let Downsizer control Finder. That is how it knows which images you selected.
+5. When asked, let Bantam control Finder. That is how it knows which images you selected.
 
 There is nothing else to download or install. The WebP encoder and the interface are inside the app.
 
@@ -54,20 +54,20 @@ The shortcut only fires while Finder is in front, so it never gets in the way of
 ### Editor and metadata
 
 <p align="center">
-  <img src="docs/images/editor.png" alt="The Downsizer image editor" width="78%">
+  <img src="docs/images/editor.png" alt="The Bantam image editor" width="78%">
 </p>
 
 The editor opens as its own window. Step through several images with the arrows, and each one keeps its own edits and undo history. Closing with unsaved changes asks you first.
 
 <p align="center">
-  <img src="docs/images/metadata.png" alt="The Downsizer metadata editor" width="58%">
+  <img src="docs/images/metadata.png" alt="The Bantam metadata editor" width="58%">
 </p>
 
 Metadata edits are written losslessly, without re-encoding the picture, so quality never changes. Remove background is on the way.
 
 ## Privacy
 
-Downsizer never touches the network. Images stay on your Mac. Backups live in `~/Library/Application Support/Downsizer/Backups/` and delete themselves after 24 hours.
+Bantam never touches the network. Images stay on your Mac. Backups live in `~/Library/Application Support/Bantam/Backups/` and delete themselves after 24 hours.
 
 ## Build from source
 
@@ -76,8 +76,8 @@ You need Xcode Command Line Tools, Node.js, and Homebrew's `webp` (it is linked 
 ```bash
 brew install webp
 cd ui && npm install && cd ..
-./build.sh        # builds build/Downsizer.app
-./package.sh      # builds dist/Downsizer-<version>.dmg and .zip
+./build.sh        # builds build/Bantam.app
+./package.sh      # builds dist/Bantam-<version>.dmg and .zip
 ```
 
 To regenerate the pictures in `docs/images`, run `./docs/render.sh` (needs Google Chrome and Node).

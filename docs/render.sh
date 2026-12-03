@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 T=$(mktemp -d); trap 'kill $SRV 2>/dev/null; rm -rf "$T"' EXIT
-cp -R build/Downsizer.app/Contents/Resources/ui "$T/ui"; cp docs/src/* "$T/"
+cp -R build/Bantam.app/Contents/Resources/ui "$T/ui"; cp docs/src/* "$T/"
 (cd "$T" && python3 -m http.server 8799 >/dev/null 2>&1) & SRV=$!; sleep 1
 shot() { # name url width height [transparent]
   node docs/shot.mjs "$2" $3 $4 "$PWD/docs/images/$1.png" "${5:-}" 4500

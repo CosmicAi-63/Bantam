@@ -1,7 +1,7 @@
 import AppKit
 import ServiceManagement
 
-// Headless check of the image engine: Downsizer --selftest <folder-with-images>
+// Headless check of the image engine: Bantam --selftest <folder-with-images>
 func selfTest(_ dir: String) {
     let fm = FileManager.default
     let work = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("dz-selftest-\(UUID().uuidString.prefix(6))")
@@ -46,7 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
         DispatchQueue.global(qos: .utility).async { Backups.cleanup() }
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        let img = NSImage(systemSymbolName: "photo.on.rectangle.angled", accessibilityDescription: "Downsizer")
+        let img = NSImage(systemSymbolName: "photo.on.rectangle.angled", accessibilityDescription: "Bantam")
         img?.isTemplate = true
         statusItem.button?.image = img
 
@@ -56,13 +56,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let prefs = menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
         prefs.target = self
         menu.addItem(.separator())
-        let quit = menu.addItem(withTitle: "Quit Downsizer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quit = menu.addItem(withTitle: "Quit Bantam", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
         statusItem.menu = menu
 
         hotkey.onFire = { [weak self] in self?.trigger() }
 
-        // Debug: Downsizer --show <folder> [seconds]  opens the panel on that folder's images, then closes it.
+        // Debug: Bantam --show <folder> [seconds]  opens the panel on that folder's images, then closes it.
         let a = CommandLine.arguments
         if a.contains("--settings") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.openSettings(); NSLog("DZ settings window %d", self?.settings.windowNumber ?? 0) } }
         if let i = a.firstIndex(of: "--show"), i + 1 < a.count {
@@ -116,7 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         var err: NSDictionary?
         guard let desc = NSAppleScript(source: src)?.executeAndReturnError(&err) else {
             let n = err?[NSAppleScript.errorNumber] as? Int ?? 0
-            if n == -1743 { return ([], "Allow Downsizer to control Finder in System Settings → Privacy & Security → Automation.") }
+            if n == -1743 { return ([], "Allow Bantam to control Finder in System Settings → Privacy & Security → Automation.") }
             return ([], "Couldn't read the Finder selection.")
         }
         var paths: [String] = []

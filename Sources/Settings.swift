@@ -83,7 +83,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
 
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 420, height: 240), styleMask: [.titled, .closable],
                          backing: .buffered, defer: false)
-        w.title = "Downsizer Settings"
+        w.title = "Bantam Settings"
         w.isReleasedWhenClosed = false
         w.delegate = self
         w.contentView = content
